@@ -37,7 +37,6 @@ class Listener(threading.Thread):
             
                     try:
                         data = json.loads(message)
-                        print(data)
                         message_type = data["message"].get("type", "")
                     except json.JSONDecodeError:
                         data = None
