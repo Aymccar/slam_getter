@@ -5,8 +5,8 @@ import time
 
 if __name__ == "__main__":
     
-    thread_cam1 = biduly.EnregistreurUDP("Caméra 1", 5600, "sortie_cam1.mp4")
-    thread_cam2 = biduly.EnregistreurUDP("Caméra 2", 5601, "sortie_cam2.mp4")
+    thread_cam1 = biduly.EnregistreurUDP("Caméra left", 5600, "sortie_left.mp4")
+    thread_cam2 = biduly.EnregistreurUDP("Caméra right", 5601, "sortie_right.mp4")
 
     thread_cam1.start()
     thread_cam2.start()

@@ -51,8 +51,8 @@ class EnregistreurUDP(threading.Thread):
             self.log_timestamp("stop")
             self.process.send_signal(signal.SIGINT)  # Graceful stop
 if __name__ == "__main__":
-    thread_cam1 = EnregistreurUDP("Caméra 1", 5600, "sortie_cam1.mp4")
-    thread_cam2 = EnregistreurUDP("Caméra 2", 5601, "sortie_cam2.mp4")
+    thread_cam1 = EnregistreurUDP("Left camera", 5600, "sortie_left.mp4")
+    thread_cam2 = EnregistreurUDP("Right camera", 5601, "sortie_right.mp4")
 
     thread_cam1.start()
     thread_cam2.start()
@@ -71,5 +71,3 @@ if __name__ == "__main__":
 
         thread_cam1.join()
         thread_cam2.join()
-
-        print("✅ Terminé proprement")
