@@ -6,14 +6,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 import threading
 
-CSV_PATH = Path(__file__).parent / "messages.csv"
+CSV_PATH =  Path("messages.csv")
 TIMESTAMP_LOG = Path("listener_timestamps.log")
 
 class Listener(threading.Thread):
-    def log_timestamp(self):
-        now = datetime.now(timezone.utc).isoformat()
-        with TIMESTAMP_LOG.open("a") as f:
-            f.write(f"{now}\n")
 
     def open_csv_log(self, csv_path: Path):
         file_exists = csv_path.exists()
@@ -29,7 +25,6 @@ class Listener(threading.Thread):
     async def listen(self):
         uri = "ws://192.168.2.2:6040/v1/ws/mavlink"
         csv_file, csv_writer = self.open_csv_log(CSV_PATH)
-        self.log_timestamp()
             
         try:
             async with websockets.connect(uri) as websocket:
@@ -42,23 +37,22 @@ class Listener(threading.Thread):
             
                     try:
                         data = json.loads(message)
-                        message_type = data.get("type", "")
+                        print(data)
+                        message_type = data["message"].get("type", "")
                     except json.JSONDecodeError:
                         data = None
 
-                    csv_writer.writerow([received_at, message_type, message])
+                    csv_writer.writerow([received_at, message_type, json.dumps(message)])
                     csv_file.flush()
 
-                    self.log_timestamp()
         
                     if data is None:
                         continue  # ignore si pas JSON
         
-                    if data.get("type") == "ARSH":
-                        print("ARSH reçu :", data)
+                    if data.get("type") == "AHRS":
+                        print("AHRS reçu :", data)
         finally:
             csv_file.close()
-            self.log_timestamp()
     
     def run(self):
         asyncio.run(self.listen())

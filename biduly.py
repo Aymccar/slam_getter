@@ -16,14 +16,14 @@ class EnregistreurUDP(threading.Thread):
         # Timestamp log file
         self.timestamp_file = Path(f"timestamp_{self.nom.replace(' ', '_')}.log")
 
-    def log_timestamp(self):
+    def log_timestamp(self, event):
         now = datetime.now().isoformat()
         with self.timestamp_file.open("a") as f:
-            f.write(f"{now}\n")
+            f.write(f"{now}\t{event}\n")
 
     def run(self):
         print(f"[{self.nom}] Connexion au flux UDP port {self.port_udp}...")
-        self.log_timestamp()
+        self.log_timestamp("connect")
 
         pipeline = (
             f'gst-launch-1.0 -e udpsrc port={self.port_udp} '
@@ -40,14 +40,15 @@ class EnregistreurUDP(threading.Thread):
         )
                 
         print(f"[{self.nom}] Enregistrement en cours...")
+        self.log_timestamp("start")
         self.process.wait()
         print(f"[{self.nom}] Enregistrement terminé.")
-        self.log_timestamp()
+        self.log_timestamp("end")
         
     def stopper(self):
         if self.process:
             print(f"[{self.nom}] Arrêt du flux...")
-            self.log_timestamp()
+            self.log_timestamp("stop")
             self.process.send_signal(signal.SIGINT)  # Graceful stop
 if __name__ == "__main__":
     thread_cam1 = EnregistreurUDP("Caméra 1", 5600, "sortie_cam1.mp4")

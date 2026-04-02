@@ -1,16 +1,17 @@
 import biduly
 import truc
+import time
 
 
 if __name__ == "__main__":
     
-    thread_cam1 = EnregistreurUDP("Caméra 1", 5600, "sortie_cam1.mp4")
-    thread_cam2 = EnregistreurUDP("Caméra 2", 5601, "sortie_cam2.mp4")
+    thread_cam1 = biduly.EnregistreurUDP("Caméra 1", 5600, "sortie_cam1.mp4")
+    thread_cam2 = biduly.EnregistreurUDP("Caméra 2", 5601, "sortie_cam2.mp4")
 
     thread_cam1.start()
     thread_cam2.start()
 
-    thread_listener = Listener()
+    thread_listener = truc.Listener()
     thread_listener.start()
     
 
@@ -28,5 +29,3 @@ if __name__ == "__main__":
 
         thread_cam1.join()
         thread_cam2.join()
-
-        print("✅ Terminé proprement")
